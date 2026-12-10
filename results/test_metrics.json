@@ -1,0 +1,117 @@
+{
+ "model": "models/best_model.pt",
+ "test_acc": 0.9461697936058044,
+ "top3_acc": 0.9958592057228088,
+ "n_test": 483,
+ "report": {
+  "bear": {
+   "precision": 0.9615384615384616,
+   "recall": 0.9615384615384616,
+   "f1-score": 0.9615384615384616,
+   "support": 26.0
+  },
+  "cat": {
+   "precision": 1.0,
+   "recall": 0.9310344827586207,
+   "f1-score": 0.9642857142857143,
+   "support": 29.0
+  },
+  "cow": {
+   "precision": 0.9259259259259259,
+   "recall": 0.9259259259259259,
+   "f1-score": 0.9259259259259259,
+   "support": 27.0
+  },
+  "deer": {
+   "precision": 0.9166666666666666,
+   "recall": 0.8148148148148148,
+   "f1-score": 0.8627450980392157,
+   "support": 27.0
+  },
+  "dog": {
+   "precision": 0.9642857142857143,
+   "recall": 0.9642857142857143,
+   "f1-score": 0.9642857142857143,
+   "support": 28.0
+  },
+  "elephant": {
+   "precision": 0.9642857142857143,
+   "recall": 0.9642857142857143,
+   "f1-score": 0.9642857142857143,
+   "support": 28.0
+  },
+  "giraffe": {
+   "precision": 1.0,
+   "recall": 0.9629629629629629,
+   "f1-score": 0.9811320754716981,
+   "support": 27.0
+  },
+  "goat": {
+   "precision": 0.9090909090909091,
+   "recall": 0.8333333333333334,
+   "f1-score": 0.8695652173913043,
+   "support": 24.0
+  },
+  "horse": {
+   "precision": 0.84375,
+   "recall": 0.9642857142857143,
+   "f1-score": 0.9,
+   "support": 28.0
+  },
+  "lion": {
+   "precision": 0.9615384615384616,
+   "recall": 0.9615384615384616,
+   "f1-score": 0.9615384615384616,
+   "support": 26.0
+  },
+  "monkey": {
+   "precision": 0.8846153846153846,
+   "recall": 0.8518518518518519,
+   "f1-score": 0.8679245283018868,
+   "support": 27.0
+  },
+  "rabbit": {
+   "precision": 0.9629629629629629,
+   "recall": 0.9285714285714286,
+   "f1-score": 0.9454545454545454,
+   "support": 28.0
+  },
+  "sheep": {
+   "precision": 0.96,
+   "recall": 0.96,
+   "f1-score": 0.96,
+   "support": 25.0
+  },
+  "tiger": {
+   "precision": 0.9655172413793104,
+   "recall": 1.0,
+   "f1-score": 0.9824561403508771,
+   "support": 28.0
+  },
+  "zebra": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 30.0
+  },
+  "background": {
+   "precision": 0.9375,
+   "recall": 1.0,
+   "f1-score": 0.967741935483871,
+   "support": 75.0
+  },
+  "accuracy": 0.9461697722567288,
+  "macro avg": {
+   "precision": 0.9473548401430945,
+   "recall": 0.9390268041345627,
+   "f1-score": 0.9424299707720869,
+   "support": 483.0
+  },
+  "weighted avg": {
+   "precision": 0.9469725526384697,
+   "recall": 0.9461697722567288,
+   "f1-score": 0.9457860067173184,
+   "support": 483.0
+  }
+ }
+}
