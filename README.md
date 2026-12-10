@@ -22,6 +22,25 @@ python src/predict.py models/best_model.pt path/to/image.jpg
 
 Add `--show` to display each image with its prediction.
 
+### Live webcam demo
+
+Hold an animal, or a picture of one, inside the green box. The window shows the predicted animal, its confidence and the top 3 guesses, updated live.
+If confidence is below 60 % it shows **"Not sure - show the picture again"** instead.
+
+```bash
+pip install onnxruntime opencv-python numpy pillow   # light install, no PyTorch needed
+python src/webcam_demo.py
+```
+
+* **Keys:** `q` quits, `s` saves a snapshot to `snapshots/`, `f` switches between the box and the full camera frame.
+* **Options:**
+  * `--camera 1` uses another camera
+  * `--threshold 0.5` changes the "not sure" level
+  * `--model models/best_model.pt` uses the PyTorch model
+* **Without a camera:** `python src/webcam_demo.py --image photo.jpg`
+
+The demo uses exactly the same preprocessing as training (verified: 457/483 on the test set, identical to `evaluate.py`).
+
 ## Repository layout
 
 ```
@@ -30,7 +49,8 @@ Add `--show` to display each image with its prediction.
 │   ├── prepare.py     # load the dataset with the saved split and cache resized images
 │   ├── train.py       # training (all experiment options)
 │   ├── evaluate.py    # test accuracy, per-class report, confusion matrix, prediction gallery
-│   └── predict.py     # predict new images with confidence
+│   ├── predict.py     # predict new images with confidence
+│   └── webcam_demo.py # live webcam demo (ONNX or PyTorch)
 ├── models/
 │   ├── best_model.pt              # trained model (PyTorch)
 │   └── animal_mobilenetv2.onnx    # same model in ONNX (for deployment)

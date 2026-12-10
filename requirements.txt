@@ -5,3 +5,5 @@ pillow
 scikit-learn
 matplotlib
 onnx  # only needed to export ONNX
+opencv-python  # webcam demo
+onnxruntime    # webcam demo with the ONNX model
