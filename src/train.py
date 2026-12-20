@@ -32,6 +32,7 @@ p.add_argument("--mix", action="store_true", help="MixUp / CutMix")
 p.add_argument("--trainval", action="store_true", help="train on train+val and keep the last epoch (final model)")
 p.add_argument("--weights", default=None, help="local ImageNet weights file (default: download torchvision's)")
 p.add_argument("--cache", default="data/cache.pt")
+p.add_argument("--extra", default=None, help="extra training images cache from prepare_extra.py (e.g. data/extra_train.pt)")
 p.add_argument("--out", default="runs")
 a = p.parse_args()
 
@@ -43,6 +44,9 @@ classes = d["classes"]
 Xtr, ytr, Xva, yva = d["Xtr"], d["ytr"], d["Xva"], d["yva"]
 if a.trainval:
     Xtr, ytr = torch.cat([Xtr, Xva]), torch.cat([ytr, yva])
+if a.extra:  # extra photos (e.g. from images.cv) are added to training only
+    ex = torch.load(a.extra)
+    Xtr, ytr = torch.cat([Xtr, ex["X"]]), torch.cat([ytr, ex["y"]])
 print(f"training images: {len(ytr)} | device: {device}")
 
 model = build_model(len(classes), weights_path=a.weights).to(device)
@@ -83,7 +87,7 @@ def accuracy(X, y):
 
 
 name = f"{a.config if a.first is None else 'from' + str(a.first)}_{a.aug}_e{a.epochs}" + \
-       ("_cw" if a.cw else "") + ("_mix" if a.mix else "") + ("_trainval" if a.trainval else "")
+       ("_cw" if a.cw else "") + ("_mix" if a.mix else "") + ("_trainval" if a.trainval else "") + ("_extra" if a.extra else "")
 os.makedirs(a.out, exist_ok=True)
 hist, best = [], -1.0
 for ep in range(1, a.epochs + 1):
